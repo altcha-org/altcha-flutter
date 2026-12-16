@@ -1,13 +1,11 @@
 import 'dart:convert';
 import 'package:altcha_lib/altcha_lib.dart';
 import 'package:flutter/foundation.dart';
-// Migrating to package:material_ui is a breaking change for consumers.
-// ignore: deprecated_member_use
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show MethodChannel;
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:http/http.dart' as http;
+import 'package:material_ui/material_ui.dart';
 
 import 'algorithms.dart';
 import 'exceptions.dart';
@@ -16,6 +14,7 @@ import 'native.dart';
 import 'localizations.dart';
 import 'models/challenge.dart';
 import 'models/server_verification.dart';
+import 'widgets/bottom_sheet.dart';
 import 'widgets/code_challenge.dart';
 
 // ---------------------------------------------------------------------------
@@ -362,7 +361,7 @@ class AltchaWidgetState extends State<AltchaWidget> {
 
   /// Builds a User-Agent string compatible with ua-parser-js conventions.
   String _buildUserAgent() {
-    const app = 'altcha-flutter/2.4.0';
+    const app = 'altcha-flutter/3.0.0';
     final v = _extractVersion(platformOsVersion);
     if (platformIsAndroid) {
       // ua-parser-js detects Android via "Linux; Android X.X" pattern.
@@ -432,9 +431,8 @@ class AltchaWidgetState extends State<AltchaWidget> {
     Uri? audioUrl,
     int? codeLength,
   ) async {
-    final result = await showModalBottomSheet<String>(
+    final result = await showAltchaModalBottomSheet<String>(
       context: context,
-      isScrollControlled: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
       ),
@@ -758,9 +756,9 @@ class AltchaWidgetState extends State<AltchaWidget> {
         return false;
       },
       // Supplies its own Material ancestor so descendants (e.g. Checkbox)
-      // don't depend on the host app's Material tree — apps that migrate to
-      // package:material_ui provide a Material of a different type than the
-      // one this package imports, which breaks Material.of() lookups.
+      // don't depend on the host app's Material tree — apps that still use
+      // package:flutter/material.dart provide a Material of a different type
+      // than the one from package:material_ui, which breaks Material.of().
       child: Material(
         type: MaterialType.transparency,
         child: Container(
@@ -775,9 +773,14 @@ class AltchaWidgetState extends State<AltchaWidget> {
             children: [
               Row(
                 children: [
-                  _buildStatus(localizations, colorScheme),
-                  const Spacer(),
-                  if (widget.hideLogo != true)
+                  Expanded(
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: _buildStatus(localizations, colorScheme),
+                    ),
+                  ),
+                  if (widget.hideLogo != true) ...[
+                    const SizedBox(width: 8.0),
                     SvgPicture.string(
                       _kAltchaLogoSvg,
                       width: 24,
@@ -789,6 +792,7 @@ class AltchaWidgetState extends State<AltchaWidget> {
                         BlendMode.srcIn,
                       ),
                     ),
+                  ],
                 ],
               ),
               if (_errorMessage.isNotEmpty)
@@ -828,6 +832,7 @@ class AltchaWidgetState extends State<AltchaWidget> {
   ) {
     if (_isCodeRequired) {
       return Row(
+        mainAxisSize: MainAxisSize.min,
         children: [
           const SizedBox(
             width: 24,
@@ -835,15 +840,18 @@ class AltchaWidgetState extends State<AltchaWidget> {
             child: Icon(Icons.warning, size: 24),
           ),
           const SizedBox(width: 8.0),
-          Text(
-            localizations.text('verificationRequired'),
-            style: const TextStyle(fontSize: 16.0),
+          Flexible(
+            child: Text(
+              localizations.text('verificationRequired'),
+              style: const TextStyle(fontSize: 16.0),
+            ),
           ),
         ],
       );
     }
     if (_isLoading) {
       return Row(
+        mainAxisSize: MainAxisSize.min,
         children: [
           const SizedBox(
             width: 24,
@@ -851,15 +859,18 @@ class AltchaWidgetState extends State<AltchaWidget> {
             child: CircularProgressIndicator(strokeWidth: 2.0),
           ),
           const SizedBox(width: 8.0),
-          Text(
-            localizations.text('verifying'),
-            style: const TextStyle(fontSize: 16.0),
+          Flexible(
+            child: Text(
+              localizations.text('verifying'),
+              style: const TextStyle(fontSize: 16.0),
+            ),
           ),
         ],
       );
     }
     if (_isSolved) {
       return Row(
+        mainAxisSize: MainAxisSize.min,
         children: [
           SizedBox(
             width: 24,
@@ -867,9 +878,11 @@ class AltchaWidgetState extends State<AltchaWidget> {
             child: Icon(Icons.check_box, color: colorScheme.primary, size: 24),
           ),
           const SizedBox(width: 8.0),
-          Text(
-            localizations.text('verified'),
-            style: const TextStyle(fontSize: 16.0),
+          Flexible(
+            child: Text(
+              localizations.text('verified'),
+              style: const TextStyle(fontSize: 16.0),
+            ),
           ),
         ],
       );
@@ -881,6 +894,7 @@ class AltchaWidgetState extends State<AltchaWidget> {
       },
       behavior: HitTestBehavior.opaque,
       child: Row(
+        mainAxisSize: MainAxisSize.min,
         children: [
           SizedBox(
             width: 24,
@@ -897,9 +911,11 @@ class AltchaWidgetState extends State<AltchaWidget> {
             ),
           ),
           const SizedBox(width: 8.0),
-          Text(
-            localizations.text('label'),
-            style: const TextStyle(fontSize: 16.0),
+          Flexible(
+            child: Text(
+              localizations.text('label'),
+              style: const TextStyle(fontSize: 16.0),
+            ),
           ),
         ],
       ),

@@ -1,8 +1,6 @@
 import 'dart:convert';
 import 'package:altcha_widget/altcha_widget.dart';
-// ignore: deprecated_member_use
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'benchmark_page.dart';
 
@@ -54,11 +52,7 @@ class _PreviewAppState extends State<PreviewApp> {
             // Add custom translation overrides here
           },
         ),
-        // ignore: deprecated_member_use
-        GlobalMaterialLocalizations.delegate,
-        // ignore: deprecated_member_use
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ],
       theme: ThemeData.light(),
       darkTheme: ThemeData.dark(),

@@ -14,7 +14,7 @@ A native Flutter widget for [ALTCHA](https://altcha.org) — a privacy-first, se
 - Human Interaction Signature (HIS) collection
 - Built-in localization: English, German, Spanish, French, Italian, Portuguese
 - Custom translation overrides
-- Theme-aware (light / dark via `Theme`)
+- Theme-aware (light / dark via the `Theme` of [`material_ui`](https://pub.dev/packages/material_ui))
 
 
 ## Screenshots
@@ -59,8 +59,10 @@ Add to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  altcha_widget: ^2.4.0
+  altcha_widget: ^3.0.0
 ```
+
+> **Note:** Since 3.0.0, `altcha_widget` uses [`package:material_ui`](https://pub.dev/packages/material_ui) instead of `package:flutter/material.dart`, which Flutter 3.50 deprecates, and requires Flutter 3.47 or later. Apps that still use `package:flutter/material.dart` should [migrate](https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui) or stay on 2.x: the widget works there too, but uses the default `material_ui` theme instead of the app theme.
 
 > **Note:** `altcha_widget` depends on `just_audio` for audio code challenges. Platform-specific setup may be required — see the [just_audio README](https://pub.dev/packages/just_audio#readme) for details.
 
@@ -70,14 +72,12 @@ Wrap your app with the localization delegate and drop `AltchaWidget` into your f
 
 ```dart
 import 'package:altcha_widget/altcha_widget.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 
 MaterialApp(
   localizationsDelegates: [
     const AltchaLocalizationsDelegate(),
-    GlobalMaterialLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
+    ...GlobalMaterialLocalizations.delegates,
   ],
   supportedLocales: const [Locale('en')],
   home: MyPage(),
@@ -328,7 +328,7 @@ When `deriveKey` is set, the widget runs the function in a background isolate vi
 ```yaml
 # pubspec.yaml
 dependencies:
-  altcha_widget: ^2.4.0
+  altcha_widget: ^3.0.0
   sodium: ^4.0.2
 ```
 

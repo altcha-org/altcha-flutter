@@ -1,3 +1,10 @@
+## 3.0.0
+
+- Breaking: migrate from `package:flutter/material.dart` (deprecated in Flutter 3.50) to [`package:material_ui`](https://pub.dev/packages/material_ui) [#10]. The widget and the code challenge sheet now use the app theme in apps that use `material_ui`, and the code challenge no longer fails there with "No MaterialLocalizations found" (a null check error in release builds). Register `GlobalMaterialLocalizations.delegates` from `material_ui` instead of the `flutter_localizations` delegates
+- Breaking: requires Flutter 3.47/Dart 3.13 (the minimum of `material_ui`)
+- Fix: the status label wraps instead of overflowing with long translations or large text scales
+- Apps that still use `package:flutter/material.dart`: the widget keeps working, including the code challenge, but uses the default `material_ui` theme. Migrate the app or stay on 2.x, see [Using migrated dependencies in an unmigrated app](https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui#using-migrated-dependencies-in-an-unmigrated-app)
+
 ## 2.4.0
 
 - Feature: HIS collector payload v2 (`v: 2`), compatible with the ALTCHA JS widget 3.6.0: adds `click` samples (`[x, y, t, hold, offsetX, offsetY, pointerType, moves]`), `key` samples (`[t, hold]`, hardware keyboard only, no key values), `untrusted` (always 0) and `webdriver`; stylus movement is now sampled as `pointer`

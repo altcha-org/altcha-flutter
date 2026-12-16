@@ -1,31 +1,29 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-// ignore: deprecated_member_use
-import 'package:flutter/material.dart';
-import 'package:flutter_test/flutter_test.dart';
-
+import 'package:altcha_widget/altcha_widget.dart';
 import 'package:altcha_widget_example/main.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
+  testWidgets('preview app switches locale and theme', (tester) async {
     await tester.pumpWidget(const PreviewApp());
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    expect(find.byType(AltchaWidget), findsOneWidget);
+    expect(find.text('I\'m not a robot'), findsOneWidget);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    await tester.tap(find.byType(DropdownButton<Locale>));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('DE').last);
+    await tester.pumpAndSettle();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.text('Ich bin kein Roboter'), findsOneWidget);
+
+    BuildContext altchaContext() => tester.element(find.byType(AltchaWidget));
+    expect(Theme.of(altchaContext()).brightness, Brightness.dark);
+
+    await tester.tap(find.text('Switch to Light Mode'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Switch to Dark Mode'), findsOneWidget);
+    expect(Theme.of(altchaContext()).brightness, Brightness.light);
   });
 }

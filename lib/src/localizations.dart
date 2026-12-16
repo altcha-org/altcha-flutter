@@ -1,6 +1,5 @@
-// Migrating to package:material_ui is a breaking change for consumers.
-// ignore: deprecated_member_use
-import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart' show SynchronousFuture;
+import 'package:flutter/widgets.dart';
 
 class AltchaLocalizations {
   final Locale locale;
@@ -154,8 +153,10 @@ class AltchaLocalizationsDelegate
       customTranslations.containsKey(locale.languageCode);
 
   @override
-  Future<AltchaLocalizations> load(Locale locale) async {
-    return AltchaLocalizations(locale, customTranslations);
+  Future<AltchaLocalizations> load(Locale locale) {
+    // Synchronous, so a Localizations.override (e.g. in the code challenge
+    // sheet) doesn't render an empty frame while reloading the delegates.
+    return SynchronousFuture(AltchaLocalizations(locale, customTranslations));
   }
 
   @override

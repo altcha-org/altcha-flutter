@@ -1,5 +1,5 @@
 PODS:
-  - altcha_widget (2.4.0):
+  - altcha_widget (3.0.0):
     - Flutter
   - audio_session (0.0.1):
     - Flutter
@@ -30,7 +30,7 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/just_audio/darwin"
 
 SPEC CHECKSUMS:
-  altcha_widget: c59325a3c53b314ac3b33cb21c3db24e72026fb1
+  altcha_widget: 57c925734617abf5d5622082689f409a0010e9d8
   audio_session: 9bb7f6c970f21241b19f5a3658097ae459681ba0
   Flutter: 71a624a5bc0c04062bf19101d501e466baf2fb47
   flutter_timezone: 7c838e17ffd4645d261e87037e5bebf6d38fe544

@@ -1,10 +1,8 @@
 import 'dart:typed_data';
 
 import 'package:altcha_widget/src/localizations.dart';
-// Migrating to package:material_ui is a breaking change for consumers.
-// ignore: deprecated_member_use
-import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+import 'package:material_ui/material_ui.dart';
 
 import '../audio/audio.dart';
 
